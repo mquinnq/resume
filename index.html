@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mike Quinn – Resume</title>
-<meta name="description" content="Mike Quinn – Senior backend and cloud engineer. C#/.NET, Azure and AWS microservices, real-time streaming, and secure API design.">
+<meta name="description" content="Mike Quinn – Senior full stack engineer and solutions architect. C#/.NET, Azure and AWS microservices, real-time streaming and telephony, and secure API design.">
 <style>
   :root {
     --bg: #ffffff;
@@ -12,7 +12,6 @@
     --muted: #59636e;
     --accent: #1f5f99;
     --rule: #d8dee4;
-    --chip: #eef3f8;
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -21,7 +20,6 @@
       --muted: #9aa4af;
       --accent: #6cb0f0;
       --rule: #2c333b;
-      --chip: #1b232c;
     }
   }
   *, *::before, *::after { box-sizing: border-box; }
@@ -38,7 +36,7 @@
     margin: 0 auto;
     padding: 2.5rem 1rem 4rem;
   }
-  header {
+  main > header {
     text-align: center;
     padding-bottom: 1.5rem;
     border-bottom: 2px solid var(--text);
@@ -61,6 +59,12 @@
     color: var(--muted);
   }
   .contact a { color: inherit; }
+  .headline {
+    margin: 1.25rem 0 0;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
   .download {
     display: inline-block;
     margin-top: 1rem;
@@ -79,56 +83,45 @@
     font-size: 1.05rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
+    text-align: center;
     color: var(--accent);
     border-bottom: 1px solid var(--rule);
     padding-bottom: 0.35rem;
   }
-  .summary p { margin: 0 0 0.75rem; }
+  .summary p { margin: 0; }
+  .expertise { margin: 0; padding: 0; list-style: none; }
+  .expertise li { margin-bottom: 0.35rem; }
+  .expertise strong { font-weight: 700; }
   article { margin-bottom: 1.75rem; }
-  article header {
-    text-align: left;
-    border: 0;
-    padding: 0;
+  .job-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 1rem;
+    font-weight: 700;
   }
-  time, .dates {
-    display: block;
-    font-size: 0.8rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
+  .job-head .loc { font-weight: 400; }
   h3 {
-    margin: 0.15rem 0 0.5rem;
-    font-size: 1.05rem;
-    line-height: 1.35;
+    margin: 0 0 0.35rem;
+    font-size: 1rem;
+    line-height: 1.4;
   }
-  h3 .org { font-weight: 400; color: var(--muted); }
+  .overview { margin: 0 0 0.5rem; }
   article ul { margin: 0; padding-left: 1.25rem; }
   article li { margin-bottom: 0.2rem; }
-  .tech { margin: 0.6rem 0 0; font-size: 0.93rem; }
-  .tech strong { color: var(--muted); font-weight: 600; }
-  .skills {
-    margin: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
-    gap: 0.75rem 2rem;
-  }
-  .skills div {
-    background: var(--chip);
-    border-radius: 6px;
-    padding: 0.6rem 0.9rem;
-  }
-  .skills dt { font-weight: 600; }
-  .skills dd { margin: 0; font-size: 0.93rem; }
+  .education { text-align: center; }
+  .education p { margin: 0; }
   @media (max-width: 480px) {
     main { padding-top: 1.75rem; }
     .contact { flex-direction: column; gap: 0.1rem; }
+    .job-head { flex-direction: column; }
+    .job-head .dates { font-weight: 400; color: var(--muted); font-size: 0.9rem; }
   }
   @media print {
     .download { display: none; }
     body { font-size: 11pt; }
     main { padding: 0; }
-    article { break-inside: avoid; }
+    article header { break-after: avoid; }
   }
 </style>
 </head>
@@ -140,149 +133,135 @@
       <li>Gig Harbor, WA</li>
       <li><a href="tel:+12532255277">(253) 225-5277</a></li>
       <li><a href="mailto:mquinnq@gmail.com?subject=Resume%20Inquiry">mquinnq@gmail.com</a></li>
-      <li><a href="https://www.linkedin.com/in/mikequinnq/">LinkedIn Profile</a></li>
+      <li><a href="https://www.linkedin.com/in/mikequinnq/">LinkedIn</a></li>
+      <li><a href="https://github.com/mquinnq">GitHub</a></li>
     </ul>
+    <p class="headline">Senior Full Stack Engineer | Solutions Architect</p>
     <a class="download" href="Mike%20Quinn%20-%20Resume.pdf" download>Download PDF</a>
   </header>
 
-  <section class="summary" aria-labelledby="summary-heading">
-    <h2 id="summary-heading">Summary</h2>
-    <p>Senior backend and cloud engineer with 30+ years designing and shipping production systems in C#/.NET. Recent focus: Azure and AWS microservices, event-driven Azure Functions, real-time audio streaming and telephony integrations, and AI-driven voice workflows. Deep background in enterprise architecture, CI/CD automation, and security and compliance (PII, HIPAA, OAuth 2.0).</p>
-    <p><strong>Specialties:</strong> Backend Architecture, Cloud-Native Microservices, Real-Time Streaming, Deployment Automation, C#/.NET, Secure API Design</p>
+  <section class="summary" aria-label="Summary">
+    <p>Senior Full Stack Engineer and Solutions Architect with 30+ years of experience designing, building, and shipping production systems in C#/.NET. Specializes in cloud-native microservices on Azure and AWS, event-driven Azure Functions, real-time audio streaming and telephony integrations, and AI-driven voice workflows. Combines deep enterprise architecture experience with hands-on delivery of CI/CD automation and secure API design, backed by a strong foundation in security and compliance (PII, HIPAA, OAuth 2.0). Proven record of leading platform modernizations, guiding development teams through technology transitions, and translating business requirements into secure, scalable, and maintainable systems.</p>
+  </section>
+
+  <section aria-labelledby="expertise-heading">
+    <h2 id="expertise-heading">Technical Expertise</h2>
+    <ul class="expertise">
+      <li><strong>Architecture:</strong> Enterprise Architecture, Backend Architecture, Cloud-Native Microservices, Event-Driven Systems, Distributed Systems, Real-Time Streaming, Secure API Design, API Gateway &amp; Reverse Proxy Design, Application Modernization, SOLID Principles</li>
+      <li><strong>Languages &amp; Frameworks:</strong> C#, .NET / .NET Core, ASP.NET MVC, Blazor, Entity Framework Core, WCF, WPF, Python, C++, SQL, JavaScript, Node.js, Delphi</li>
+      <li><strong>APIs &amp; Integration:</strong> REST, GraphQL, gRPC, SOAP, Kafka, Telephony APIs &amp; SDKs (Twilio, Telnyx, Sinch)</li>
+      <li><strong>Cloud Platforms:</strong> Microsoft Azure (Functions, API Management, B2C, DevOps, Monitor, Application Insights, Virtual Machines), Amazon Web Services (ECS, CloudWatch, X-Ray, Polly)</li>
+      <li><strong>DevOps &amp; Observability:</strong> CI/CD Pipelines, Azure DevOps, GitHub, Infrastructure as Scripts, Automated Release Management, OpenTelemetry, Grafana, Application Insights</li>
+      <li><strong>Security &amp; Compliance:</strong> OAuth 2.0, SAML, X.509 Claims-Based Authentication, PII &amp; HIPAA Compliance, Application Security, WCAG 2.0 Accessibility</li>
+      <li><strong>Data:</strong> SQL Server, PostgreSQL, Redis (Caching &amp; Invalidation), Kafka, Sybase</li>
+      <li><strong>Real-Time &amp; AI Voice:</strong> Live Audio Streaming, Real-Time Speech-to-Text, Real-Time Text-to-Speech, AI-Driven Voice Responses</li>
+      <li><strong>Methodologies &amp; Leadership:</strong> Agile, SDLC, ITIL, SOX, Technical Leadership, Architecture &amp; Code Reviews, Mentoring &amp; Training, Engineering Design Documentation, Cross-Functional Collaboration</li>
+    </ul>
   </section>
 
   <section aria-labelledby="experience-heading">
-    <h2 id="experience-heading">Experience</h2>
+    <h2 id="experience-heading">Professional Experience</h2>
 
     <article>
       <header>
-        <span class="dates"><time datetime="2026-10">October 2026</time> – Present</span>
-        <h3>Founder, <span class="org">Panurgy Tech</span></h3>
+        <div class="job-head"><span>Panurgy Tech</span><span class="dates"><time datetime="2026-10">October 2026</time> – Present</span></div>
+        <h3>Founder</h3>
       </header>
+      <p class="overview">Relaunched Panurgy Tech to build and market software products. Leading product development of secure content-delivery services built on a revocable, expiring token-link platform.</p>
       <ul>
-        <li>Relaunched Panurgy Tech to build and market software products</li>
-        <li>Led the team that built the Bulletin Board service, delivering content through secure token links that can be revoked, expire automatically, and log each view</li>
-        <li>Designing abuse safeguards ahead of opening the service to wider public use</li>
-        <li>Exploring secure, expiring access-code delivery for rental and real estate properties built on the same token-link platform</li>
-        <li>Previously operated Panurgy Tech (2003 – 2010) as an independent consulting practice alongside full-time roles, delivering custom web and Windows applications for sales, marketing, office and inventory management, and sports analytics clients</li>
+        <li>Led the team that built the Bulletin Board service, delivering content through secure token links that can be revoked, expire automatically, and log each view.</li>
+        <li>Designing abuse safeguards to prepare the service for wider public use.</li>
+        <li>Exploring secure, expiring access-code delivery for rental and real estate properties, extending the same token-link platform to a new market.</li>
+        <li>Previously operated Panurgy Tech (2003 – 2010) as an independent consulting practice alongside full-time roles, delivering custom web and Windows applications for sales, marketing, office and inventory management, and sports analytics clients.</li>
       </ul>
     </article>
 
     <article>
       <header>
-        <span class="dates"><time datetime="2024-10">October 2024</time> – Present</span>
-        <h3>Senior Backend Engineer, <span class="org">MasterBrand / Broadpoint Group</span></h3>
+        <div class="job-head"><span>MasterBrand / Broadpoint Group</span><span class="dates"><time datetime="2024-10">October 2024</time> – <time datetime="2026-11">November 2026</time></span></div>
+        <h3>Senior Backend Engineer</h3>
       </header>
+      <p class="overview">Member of a four-engineer backend team building and supporting cloud services on Microsoft Azure. Deliver event-driven workflows, secure APIs, and reusable service standards while supporting production operations across Azure resources.</p>
       <ul>
-        <li>Designed and deployed Azure Functions to handle critical business workflows with scalable, event-driven execution (both on-demand and timer-based)</li>
-        <li>Built the User Details API with full PII compliance</li>
-        <li>Created a standardized microservice template aligned with SOLID principles</li>
-        <li>Reviewed and enhanced backend APIs as one of four engineers on the backend team</li>
-        <li>Supported production deployments and troubleshooting across Azure resources, including API Management (APIM), Virtual Machines, configuration, Application Insights, and Redis</li>
-        <li>Updated Engineering Design Documents to clarify design decisions and downstream impact</li>
-      </ul>
-      <p class="tech"><strong>Key technologies:</strong> C#, .NET, Entity Framework Core, REST API, GraphQL, Azure (DevOps, B2C, Functions, APIM, VMs, Monitor), Redis, SQL Server</p>
-    </article>
-
-    <article>
-      <header>
-        <span class="dates"><time datetime="2022-01">January 2022</time> – <time datetime="2024-10">October 2024</time></span>
-        <h3>Senior Full Stack Engineer, <span class="org">MajorBoost</span></h3>
-      </header>
-      <ul>
-        <li>Built backend services to receive live audio streams and perform real-time transcription</li>
-        <li>Connected C# and Python services through Kafka to generate AI responses to live voice calls</li>
-        <li>Integrated client telephony through Twilio, Telnyx, and Sinch APIs and SDKs</li>
-        <li>Created a suite of REST API endpoints for frontend functionality and direct client telephony integrations</li>
-        <li>Built a responsive client UI with Blazor, backed by a code-first Entity Framework data model</li>
-        <li>Implemented Redis caching, including invalidation mechanisms</li>
-        <li>Maintained CI/CD with infrastructure as scripts across GitHub and AWS</li>
-        <li>Upheld a high bar for client experience and security, including HIPAA requirements, in a fast-moving startup environment</li>
-      </ul>
-      <p class="tech"><strong>Key technologies:</strong> C#, .NET, Python, Entity Framework Core, REST API, gRPC, Kafka, Blazor, Telephony APIs and SDKs (Twilio, Telnyx, Sinch), Google real-time speech-to-text, real-time text-to-speech, AWS (ECS, CloudWatch, X-Ray, Polly), GitHub, Redis, PostgreSQL, Grafana, OpenTelemetry, Node.js, JavaScript, Ubuntu</p>
-    </article>
-
-    <article>
-      <header>
-        <span class="dates"><time datetime="2008-10">October 2008</time> – <time datetime="2022-01">January 2022</time></span>
-        <h3>Enterprise Architect, <span class="org">CIC Plus, Inc.</span></h3>
-      </header>
-      <ul>
-        <li>Rearchitected the client flagship site</li>
-        <li>Performed bi-monthly automated releases for 70+ internal applications</li>
-        <li>Developed new electronic form-based business lines for government, HR, and compliance workflows</li>
-        <li>Planned and implemented the application stack migration from ASP.NET Web Forms to MVC</li>
-        <li>Worked with an active team of 20 developers maintaining 5 distinct business lines</li>
-        <li>Led the move of the development group to an Agile lifecycle</li>
-        <li>Owned application security and the core application framework</li>
-        <li>Created OAuth 2.0 services for custom claims-based authentication using X.509 certificates</li>
-        <li>Built a reverse proxy for HTTP/S and custom ports to manage API endpoints, with version hiding, circuit breaking, and throttling</li>
-        <li>Led planning, architecture, and proofs of concept for the move to Azure</li>
-        <li>Transitioned the development group from VSTFS to Azure DevOps, building and maintaining CI/CD pipelines, releases, and artifacts</li>
-        <li>Developed WCF solutions (self-hosted and IIS-hosted) for messaging and partner integrations</li>
-        <li>Implemented SOAP and REST API endpoints supporting multiple content types</li>
-        <li>Created Windows services for time-sensitive scheduled tasks and Windows applications for customer service to configure client site features</li>
-        <li>Adopted Bootstrap for responsive views and championed WCAG 2.0 accessibility recommendations</li>
+        <li>Designed and deployed on-demand and timer-based Azure Functions to execute critical business workflows with scalable, event-driven processing.</li>
+        <li>Built the User Details API with full PII compliance to protect sensitive customer data.</li>
+        <li>Created a standardized microservice template aligned with SOLID principles, giving the team a consistent foundation for new services.</li>
+        <li>Reviewed and enhanced backend APIs built with C#, .NET, Entity Framework Core, REST, and GraphQL on SQL Server.</li>
+        <li>Supported production deployments and troubleshooting across Azure API Management (APIM), Virtual Machines, configuration, Application Insights, and Redis.</li>
+        <li>Updated Engineering Design Documents to clarify design decisions and downstream impact.</li>
       </ul>
     </article>
 
     <article>
       <header>
-        <span class="dates"><time datetime="1999-05">May 1999</time> – <time datetime="2007-10">October 2007</time></span>
-        <h3>Senior Client/Server Architect, <span class="org">Labor Ready, Inc.</span></h3>
+        <div class="job-head"><span>MajorBoost</span><span class="dates"><time datetime="2022-01">January 2022</time> – <time datetime="2024-10">October 2024</time></span></div>
+        <h3>Senior Full Stack Engineer</h3>
       </header>
+      <p class="overview">Built real-time voice and telephony systems for a fast-moving startup delivering AI-driven voice workflows. Owned backend services, APIs, client UI, and CI/CD on AWS while upholding HIPAA security requirements.</p>
       <ul>
-        <li>Led research, technology choices, architecture, system design, base classes, and the migration to Microsoft .NET and C# for a team of 24</li>
-        <li>Managed new technology, change requests, and bug fixes for a development team serving 2,500+ users in 850+ offices across the US, Canada, and the UK</li>
-        <li>Developed and maintained a suite of applications coordinating remote sites, replacing RemoteWare</li>
-        <li>Developed and maintained Payroll, A/R, Customer, Reporting, Employee, and User Account applications in Delphi, including employer payroll logic for state overtime and workers’ compensation</li>
-        <li>Adopted Smart Client Software Factory (SCSF), Enterprise Library, WCF, and IDesign coding practices</li>
-        <li>Developed software to communicate with Diebold ATM systems, plus new components and threaded solutions</li>
-        <li>Provided internal mentoring and training, coordinated external training, and led code reviews for legacy and new development</li>
-        <li>Managed contract resources and worked within PMO, SDLC, SOX, and ITIL processes, including requirements gathering and documentation</li>
+        <li>Built backend services that receive live audio streams and perform real-time transcription with Google speech-to-text.</li>
+        <li>Connected C# and Python services through Kafka to generate AI responses to live voice calls, delivered through real-time text-to-speech.</li>
+        <li>Integrated client telephony through Twilio, Telnyx, and Sinch APIs and SDKs.</li>
+        <li>Created a suite of REST API endpoints supporting frontend functionality and direct client telephony integrations.</li>
+        <li>Built a responsive client UI with Blazor, backed by a code-first Entity Framework Core data model on PostgreSQL.</li>
+        <li>Implemented Redis caching, including cache invalidation mechanisms reducing response times 10 fold.</li>
+        <li>Maintained CI/CD and infrastructure as scripts across GitHub and AWS (ECS), with observability through CloudWatch, X-Ray, OpenTelemetry, and Grafana.</li>
+        <li>Upheld a high bar for client experience and security, including HIPAA requirements.</li>
       </ul>
     </article>
 
     <article>
       <header>
-        <span class="dates"><time datetime="1991">1991</time> – <time datetime="1999">1999</time></span>
-        <h3>Earlier Experience</h3>
+        <div class="job-head"><span>CIC Plus, Inc., <span class="loc">Tacoma, WA</span></span><span class="dates"><time datetime="2008-10">October 2008</time> – <time datetime="2022-01">January 2022</time></span></div>
+        <h3>Enterprise Architect</h3>
+      </header>
+      <p class="overview">Owned enterprise architecture, application security, and the core application framework for a 20-developer team maintaining five distinct business lines. Led platform modernization, Azure migration planning and proofs of concept, and the shift to Agile and automated delivery.</p>
+      <ul>
+        <li>Rearchitected the client flagship site and planned and implemented the application stack migration from ASP.NET Web Forms to MVC.</li>
+        <li>Performed bi-monthly automated releases for 70+ internal applications.</li>
+        <li>Transitioned the development group from VSTFS to Azure DevOps, building and maintaining CI/CD pipelines, releases, and artifacts.</li>
+        <li>Developed new electronic form-based business lines for government, HR, and compliance workflows.</li>
+        <li>Created OAuth 2.0 services for custom claims-based authentication using X.509 certificates.</li>
+        <li>Built a reverse proxy for HTTP/S and custom ports to manage API endpoints, with version hiding, circuit breaking, and throttling.</li>
+        <li>Developed self-hosted and IIS-hosted WCF solutions and SOAP and REST API endpoints supporting multiple content types for messaging and partner integrations.</li>
+        <li>Created Windows services for time-sensitive scheduled tasks and Windows applications enabling customer service to configure client site features.</li>
+        <li>Adopted Bootstrap for responsive views and championed WCAG 2.0 accessibility.</li>
+      </ul>
+    </article>
+
+    <article>
+      <header>
+        <div class="job-head"><span>Labor Ready, Inc., <span class="loc">Tacoma, WA</span></span><span class="dates"><time datetime="1999-05">May 1999</time> – <time datetime="2007-10">October 2007</time></span></div>
+        <h3>Senior Client Server Architect</h3>
+      </header>
+      <p class="overview">Led architecture and development for line-of-business systems serving 2,500+ users in 850+ offices across the US, Canada, and the UK. Managed new technology, change requests, and bug fixes for a 24-person development team.</p>
+      <ul>
+        <li>Led research, technology choices, architecture, system design, and base classes for the migration to Microsoft .NET and C#.</li>
+        <li>Built a suite of applications coordinating remote sites, replacing RemoteWare.</li>
+        <li>Developed and maintained Payroll, A/R, Customer, Reporting, Employee, and User Account applications in Delphi, including employer payroll logic for state overtime and workers’ compensation.</li>
+        <li>Adopted Smart Client Software Factory, Enterprise Library, WCF, and IDesign practices.</li>
+        <li>Built Diebold ATM system integrations, new components, and threaded solutions.</li>
+        <li>Provided internal mentoring and training, coordinated external training, and led code reviews for legacy and new development.</li>
+        <li>Managed contract resources and worked within PMO, SDLC, SOX, and ITIL processes, including requirements gathering and documentation.</li>
+      </ul>
+    </article>
+
+    <article>
+      <header>
+        <div class="job-head"><span>Earlier Experience</span><span class="dates"><time datetime="1991">1991</time> – <time datetime="1999">1999</time></span></div>
       </header>
       <ul>
-        <li><strong>Software Developer, New England Shipping Systems</strong> (1998 – 1999): built an internal MIS with Sybase and Delphi; integrated shipping systems with AS/400 and PC accounting and inventory systems</li>
-        <li><strong>Lead Developer, ATG Technologies</strong> (1995 – 1998): developed PC-based telephony and ACD systems with Visual C++, Microsoft SQL, and ISDN; managed R&amp;D programmers</li>
-        <li><strong>Adjunct Instructor, Santa Fe Community College</strong> (1993 – 1994): taught Introduction to Computers and Pascal Programming</li>
-        <li><strong>Assistant Network Administrator, Santa Fe Community College</strong> (1991 – 1994): built a 14,000-user campus e-mail system and co-designed a 24-building campus network</li>
+        <li><strong>Software Developer, New England Shipping Systems (1998 – 1999):</strong> Built an internal MIS with Sybase and Delphi; integrated shipping systems with AS/400 and PC accounting and inventory systems.</li>
+        <li><strong>Lead Developer, ATG Technologies (1995 – 1998):</strong> Developed PC-based telephony and ACD systems with Visual C++, Microsoft SQL, and ISDN; managed R&amp;D programmers.</li>
+        <li><strong>Assistant Network Administrator &amp; Adjunct Instructor, Santa Fe Community College (1991 – 1994):</strong> Built a 14,000-user campus e-mail system, co-designed a 24-building campus network, and taught Introduction to Computers and Pascal Programming.</li>
       </ul>
     </article>
   </section>
 
-  <section aria-labelledby="education-heading">
+  <section class="education" aria-labelledby="education-heading">
     <h2 id="education-heading">Education</h2>
-    <article>
-      <header>
-        <time datetime="1992-06">June 1992</time>
-        <h3>Associate in Computer Engineering, <span class="org">Santa Fe Community College</span></h3>
-      </header>
-      <ul>
-        <li>Computer theory</li>
-        <li>Algorithms and logic</li>
-      </ul>
-    </article>
-  </section>
-
-  <section aria-labelledby="skills-heading">
-    <h2 id="skills-heading">Skills</h2>
-    <dl class="skills">
-      <div><dt>Languages</dt><dd>C#, Python, C++, SQL, JavaScript, Delphi</dd></div>
-      <div><dt>Data</dt><dd>SQL Server, PostgreSQL, Redis, Kafka</dd></div>
-      <div><dt>Frameworks</dt><dd>.NET / .NET Core, ASP.NET MVC, Blazor, Entity Framework Core, WCF, WPF</dd></div>
-      <div><dt>APIs &amp; Security</dt><dd>REST, GraphQL, gRPC, OAuth 2.0, SAML, PII and HIPAA compliance</dd></div>
-      <div><dt>Cloud</dt><dd>Azure (Functions, APIM, B2C, DevOps, Monitor), AWS (ECS, CloudWatch, X-Ray)</dd></div>
-      <div><dt>Practices</dt><dd>Microservices, distributed systems, CI/CD, observability (OpenTelemetry, Grafana)</dd></div>
-      <div><dt>Real-Time</dt><dd>Telephony (Twilio, Telnyx, Sinch), audio streaming, speech-to-text, text-to-speech</dd></div>
-      <div><dt>Process</dt><dd>Agile, SDLC, ITIL, SOX</dd></div>
-    </dl>
+    <p><strong>Associate in Computer Engineering</strong></p>
+    <p>Santa Fe Community College</p>
   </section>
 </main>
 </body>
